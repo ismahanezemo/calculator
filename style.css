@@ -1,0 +1,40 @@
+Body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    
+}
+
+.CalculatorBody{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 450px;
+    height: 500px;
+    background-color: aliceblue;
+    border: 2px solid black;
+    margin-top: 70px;
+}
+
+button{
+    width: 100px;
+    height: 60px;
+    margin: 5px;
+}
+
+.display{
+    width: 490px;
+    height: 90px;
+    border: 1px solid rgba(0, 0, 0, 0.386);
+    
+}
+
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
