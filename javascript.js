@@ -25,6 +25,8 @@ let anotherNumber = ""
 let operator = ""
 
 function operate(number , anotherNumber , operator) {
+    number = Number (number);
+    anotherNumber = Number (anotherNumber);
     if (operator === "+"){
         return add (number,anotherNumber);
     }else if (operator === "-"){
@@ -39,7 +41,15 @@ function operate(number , anotherNumber , operator) {
 
 operators.forEach(operat =>{
     operat.addEventListener("click" , () =>{
-        operator = operator +operat.textContent ;
+        
+        if (anotherNumber===""){
+            operator = operat.textContent ;
+        }else{
+            number = operate(number , anotherNumber , operator);
+            operator =operat.textContent ;
+            display.textContent=number ;
+            anotherNumber= "" ;
+        }
     })
 })
 
@@ -51,6 +61,7 @@ buttons.forEach(button =>{
         }else {
             anotherNumber = anotherNumber +button.textContent
             display.textContent = anotherNumber ;  
+
         }
             
     });
