@@ -1,5 +1,7 @@
-const buttons = document.querySelectorAll(".digit")
-const display = document.querySelector(".display")
+const buttons = document.querySelectorAll(".digit");
+const display = document.querySelector(".display");
+const equal = document.querySelector(".equal");
+const operators = document.querySelectorAll(".operator");
 
 
 function add(a,b) {
@@ -19,7 +21,7 @@ function divide (a,b){
 }
 
 let number = ""
-let anotherNumber = 0 
+let anotherNumber = "" 
 let operator = ""
 
 function operate(number , anotherNumber , operator) {
@@ -33,12 +35,29 @@ function operate(number , anotherNumber , operator) {
         return divide (number,anotherNumber)
     }
     
-}
+};
+
+operators.forEach(operat =>{
+    operat.addEventListener("click" , () =>{
+        operator = operator +operat.textContent ;
+    })
+})
 
 buttons.forEach(button =>{
     button.addEventListener("click" , () =>{
-        number = number + button.textContent
-        display.textContent = number ;       
-});
+        if(operator === ""){
+            number = number + button.textContent
+            display.textContent = number ; 
+        }else {
+            anotherNumber = anotherNumber +button.textContent
+            display.textContent = anotherNumber ;  
+        }
+            
+    });
 
 })
+
+
+equal.addEventListener("click" , () =>{
+    display.textContent = operate(number , anotherNumber , operator);
+});
