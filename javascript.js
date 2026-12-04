@@ -2,22 +2,26 @@ const buttons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
+const clear = document.querySelector(".delete");
 
 
 function add(a,b) {
-    return  a+b ;   
+    return  Math.round((a+b) * 1000) / 1000 ;   
 }
 
 function subtract(a,b){
-    return  a-b ;    
+    return  Math.round((a-b) * 1000) / 1000 ; ;    
 }
 
 function multiply (a,b){
-    return  a*b ;
+    return Math.round((a*b) * 1000) / 1000 ; 
 }
 
 function divide (a,b){
-    return  a/b
+    if ((b = 0)){
+        return "Undefined !"
+    }
+    return  Math.round((a/b) * 1000) / 1000 ;
 }
 
 let number = ""
@@ -71,4 +75,14 @@ buttons.forEach(button =>{
 
 equal.addEventListener("click" , () =>{
     display.textContent = operate(number , anotherNumber , operator);
+    if ((number === "")||(anotherNumber==="")||(operator==="")){
+        display.textContent = "Error" ;
+    }
 });
+
+clear.addEventListener("click" , () =>{
+    display.textContent = ""; 
+    number = "" ;
+    anotherNumber = "" ;
+    operator = "" ; 
+})
