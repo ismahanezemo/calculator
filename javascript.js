@@ -3,6 +3,7 @@ const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
 const clear = document.querySelector(".delete");
+const percentage = document.querySelector(".percentage")
 
 
 function add(a,b) {
@@ -18,15 +19,18 @@ function multiply (a,b){
 }
 
 function divide (a,b){
-    if ((b = 0)){
+    if ((b === 0)){
         return "Undefined !"
     }
     return  Math.round((a/b) * 1000) / 1000 ;
 }
 
+
+
 let number = ""
 let anotherNumber = "" 
 let operator = ""
+let newcal = false ;
 
 function operate(number , anotherNumber , operator) {
     number = Number (number);
@@ -36,16 +40,16 @@ function operate(number , anotherNumber , operator) {
     }else if (operator === "-"){
         return subtract(number,anotherNumber);
     }else if (operator === "*"){
-        return multiply (number,anotherNumber);
-    }else{
-        return divide (number,anotherNumber)
+        return multiply (number , anotherNumber);
+    }else {
+        return divide (number , anotherNumber);
     }
     
 };
 
 operators.forEach(operat =>{
     operat.addEventListener("click" , () =>{
-        
+
         if (anotherNumber===""){
             operator = operat.textContent ;
         }else{
@@ -65,19 +69,20 @@ buttons.forEach(button =>{
         }else {
             anotherNumber = anotherNumber +button.textContent
             display.textContent = anotherNumber ;  
-
-        }
-            
-    });
-
+        }       
+    })
 })
 
 
 equal.addEventListener("click" , () =>{
+    newcal != newcal ;
     display.textContent = operate(number , anotherNumber , operator);
     if ((number === "")||(anotherNumber==="")||(operator==="")){
         display.textContent = "Error" ;
     }
+    number = "";
+    anotherNumber = "" ;
+    operator = "";
 });
 
 clear.addEventListener("click" , () =>{
@@ -86,3 +91,14 @@ clear.addEventListener("click" , () =>{
     anotherNumber = "" ;
     operator = "" ; 
 })
+
+percentage.addEventListener("click" , () =>{
+    if (operator === ""){
+        number = number / 100 ;
+        display.textContent = number ;
+    }else {
+        anotherNumber = anotherNumber/100 ; 
+        display.textContent = anotherNumber
+    }
+})
+
