@@ -4,6 +4,7 @@ const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
 const clear = document.querySelector(".delete");
 const percentage = document.querySelector(".percentage")
+const offbtn = document.querySelector(".redBtn")
 
 
 function add(a,b) {
@@ -39,7 +40,7 @@ function operate(number , anotherNumber , operator) {
         return add (number,anotherNumber);
     }else if (operator === "-"){
         return subtract(number,anotherNumber);
-    }else if (operator === "*"){
+    }else if (operator === "x"){
         return multiply (number , anotherNumber);
     }else {
         return divide (number , anotherNumber);
@@ -100,5 +101,12 @@ percentage.addEventListener("click" , () =>{
         anotherNumber = anotherNumber/100 ; 
         display.textContent = anotherNumber
     }
+})
+
+offbtn.addEventListener("click" , () =>{
+    display.textContent = ""; 
+    number = "" ;
+    anotherNumber = "" ;
+    operator = "" ;
 })
 

@@ -2,6 +2,7 @@ Body {
     display: flex;
     align-items: center;
     justify-content: center;
+    background-color: rgb(71, 132, 167);
     
     
 }
@@ -11,30 +12,63 @@ Body {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    width: 450px;
-    height: 500px;
-    background-color: aliceblue;
+    width: 550px;
+    height: 600px;
+    background-color: rgba(248, 252, 255, 0.957);
     border: 2px solid black;
     margin-top: 70px;
+    border-radius: 10px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif ;
+
 }
 
 button{
-    width: 100px;
-    height: 60px;
+    width: 120px;
+    height: 70px;
     margin: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 20px;
 }
 
 .display{
-    width: 490px;
-    height: 90px;
+    width: 510px;
+    height: 140px;
     border: 1px solid rgba(0, 0, 0, 0.386);
+    margin: 10px;
+    border-radius: 10px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 20px;
+    font-size: 30px;
+    overflow: hidden;
     
 }
 
-.top {
+
+.btns{
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+}
+
+.redBtn {
+    background-color: red;
+    color: white;
+    
+}
+
+.operator, .delete, .percentage{
+    background-color: white
+}
+
+.equal {
+    background-color: rgb(29, 49, 231);
+    color: white;
+    width: 250px;
 }
 
 
