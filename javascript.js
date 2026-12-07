@@ -2,9 +2,9 @@ const buttons = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
-const clear = document.querySelector(".delete");
+const backspace = document.querySelector(".delete");
 const percentage = document.querySelector(".percentage");
-const offbtn = document.querySelector(".redBtn");
+const clear = document.querySelector(".redBtn");
 const decimals = document.querySelector(".decimal")
 
 
@@ -87,11 +87,16 @@ equal.addEventListener("click" , () =>{
     operator = "";
 });
 
-clear.addEventListener("click" , () =>{
-    display.textContent = ""; 
-    number = "" ;
-    anotherNumber = "" ;
-    operator = "" ; 
+backspace.addEventListener("click" , () =>{
+    console.log (number , anotherNumber , operator)
+    if (operator=""){
+        number = number.slice(0,-1) ;
+        display.textContent = number ;
+    } else if (anotherNumber != ""){
+        anotherNumber = anotherNumber.slice(0,-1) ;
+        display.textContent = anotherNumber;
+    }
+    
 })
 
 percentage.addEventListener("click" , () =>{
@@ -104,7 +109,7 @@ percentage.addEventListener("click" , () =>{
     }
 })
 
-offbtn.addEventListener("click" , () =>{
+clear.addEventListener("click" , () =>{
     display.textContent = ""; 
     number = "" ;
     anotherNumber = "" ;
