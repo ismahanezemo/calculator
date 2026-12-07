@@ -3,8 +3,9 @@ const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
 const clear = document.querySelector(".delete");
-const percentage = document.querySelector(".percentage")
-const offbtn = document.querySelector(".redBtn")
+const percentage = document.querySelector(".percentage");
+const offbtn = document.querySelector(".redBtn");
+const decimals = document.querySelector(".decimal")
 
 
 function add(a,b) {
@@ -109,4 +110,16 @@ offbtn.addEventListener("click" , () =>{
     anotherNumber = "" ;
     operator = "" ;
 })
+
+decimals.addEventListener("click" , () =>{
+    if ((operator === "")&(!number.includes("."))){
+        number = number + decimals.textContent ;
+        display.textContent = number ;
+    }else if((anotherNumber === "")&(!anotherNumber.includes("."))) {
+        anotherNumber = anotherNumber + decimals.textContent ; 
+        display.textContent = anotherNumber
+    }
+})
+
+
 
