@@ -1,4 +1,4 @@
-const buttons = document.querySelectorAll(".digit");
+const digits = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 const equal = document.querySelector(".equal");
 const operators = document.querySelectorAll(".operator");
@@ -6,6 +6,7 @@ const backspace = document.querySelector(".delete");
 const percentage = document.querySelector(".percentage");
 const clear = document.querySelector(".redBtn");
 const decimals = document.querySelector(".decimal")
+const buttons = document.querySelectorAll("button");
 
 
 function add(a,b) {
@@ -63,13 +64,13 @@ operators.forEach(operat =>{
     })
 })
 
-buttons.forEach(button =>{
-    button.addEventListener("click" , () =>{
+digits.forEach(digit =>{
+   digit.addEventListener("click" , () =>{
         if(operator === ""){
-            number = number + button.textContent
+            number = number + digit.textContent
             display.textContent = number ; 
         }else {
-            anotherNumber = anotherNumber +button.textContent
+            anotherNumber = anotherNumber +digit.textContent
             display.textContent = anotherNumber ;  
         }       
     })
@@ -89,7 +90,7 @@ equal.addEventListener("click" , () =>{
 
 backspace.addEventListener("click" , () =>{
     console.log (number , anotherNumber , operator)
-    if (operator=""){
+    if (operator===""){
         number = number.slice(0,-1) ;
         display.textContent = number ;
     } else if (anotherNumber != ""){
@@ -117,17 +118,29 @@ clear.addEventListener("click" , () =>{
 })
 
 decimals.addEventListener("click" , () =>{
-    if ((operator === "")&(!number.includes("."))){
+    if ((operator === "")&&(!number.includes("."))){
         number = number + decimals.textContent ;
         display.textContent = number ;
-    }else if((anotherNumber === "")&(!anotherNumber.includes("."))) {
+    }else if((operator !== "")&&(!anotherNumber.includes("."))) {
         anotherNumber = anotherNumber + decimals.textContent ; 
         display.textContent = anotherNumber
     }
 })
 
 document.addEventListener("keydown" , (event) =>{
-    const button = [...buttons].find(button => button.textContent === event.key) ;
+    console.log("keyboard detected:" , event.key)
+    const keyMap = {
+        "Enter" : "=",
+        "Backspace": "x»",
+        "+" : "+" ,
+        "-" : "-" ,
+        "/" : "÷" ,
+        "*" : "x" ,
+    };
+    const key = keyMap[event.key] || event.key;
+
+    const button = [...buttons].find(button => button.textContent === key);
+    
     if (button){
         button.click();
     }
