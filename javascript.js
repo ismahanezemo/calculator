@@ -126,5 +126,12 @@ decimals.addEventListener("click" , () =>{
     }
 })
 
+document.addEventListener("keydown" , (event) =>{
+    const button = [...buttons].find(button => button.textContent === event.key) ;
+    if (button){
+        button.click();
+    }
+})
+
 
 
