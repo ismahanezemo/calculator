@@ -19,10 +19,4 @@ A simple and interactive calculator built with HTML, CSS and javascriptas part o
 
 * Press Backspace to delete the last digit.
 
-## Built With
 
-* HTML5
-
-* CSS3
-
-* JavaScript
